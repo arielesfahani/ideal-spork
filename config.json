@@ -1,0 +1,53 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 8080,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          { "id": "6ba37d54-12e8-4b7b-8912-f79a924b893c", "level": 0 }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "none",
+        "wsSettings": { "path": "/yourpath" }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls"]
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "tag": "proxy",
+      "settings": {
+        "vnext": [{
+          "address": "pod.adressweb1.ir",
+          "port": 443,
+          "users": [{
+            "id": "75ea1b12-989e-4850-a72f-e3f50680a39c",
+            "encryption": "none"
+          }]
+        }]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "none",
+        "sockopt": {
+          "tcpFastOpen": true,
+          "tcpNoDelay": true,
+          "tcpKeepAliveIdle": 5,
+          "tcpKeepAliveInterval": 3,
+          "tcpCongestion": "bbr"
+        }
+      }
+    },
+    { "protocol": "freedom", "tag": "direct", "settings": { "domainStrategy": "UseIP" } }
+  ]
+}
